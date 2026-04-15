@@ -34,7 +34,7 @@ echo -e "——————————————————————"
 echo -e "当前服务器的操作系统为:${red} $release${plain}"
 echo ""
 xui_version=$(/usr/local/x-ui/x-ui -v)
-last_version=$(curl -Ls "https://api.github.com/repos/anjing-liu/3x-ui/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
+last_version=$(curl -Ls "https://api.github.com/repos/teaing-liu/3x-ui/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
 echo -e "${green}当前代理面板的版本为: ${red}〔3X-UI优化版〕v${xui_version}${plain}"
 echo ""
 echo -e "${yellow}〔3X-UI优化版〕最新版为---------->>> ${last_version}${plain}"
@@ -109,14 +109,14 @@ before_show_menu() {
 }
 
 install() {
-    bash <(curl -Ls https://raw.githubusercontent.com/anjing-liu/3x-ui/master/install.sh)
+    bash <(curl -Ls https://raw.githubusercontent.com/teaing-liu/3x-ui/master/install.sh)
     [[ $? == 0 ]] && { [[ $# == 0 ]] && start || start 0; }
 }
 
 update() {
     confirm "$(echo -e "${green}该功能将强制安装最新版本，并且数据不会丢失。${red}你想继续吗？${plain}---->>请输入")" "y"
     [[ $? != 0 ]] && { LOGE "已取消"; [[ $# == 0 ]] && before_show_menu; return 0; }
-    bash <(curl -Ls https://raw.githubusercontent.com/anjing-liu/3x-ui/master/install.sh)
+    bash <(curl -Ls https://raw.githubusercontent.com/teaing-liu/3x-ui/master/install.sh)
     [[ $? == 0 ]] && { LOGI "更新完成，面板已自动重启"; exit 0; }
 }
 
@@ -124,7 +124,7 @@ update_menu() {
     echo -e "${yellow}更新菜单项${plain}"
     confirm "此功能会将所有菜单项更新为最新显示状态" "y"
     [[ $? != 0 ]] && { LOGE "Cancelled"; [[ $# == 0 ]] && before_show_menu; return 0; }
-    wget --no-check-certificate -O /usr/bin/x-ui https://raw.githubusercontent.com/anjing-liu/3x-ui/master/x-ui.sh
+    wget --no-check-certificate -O /usr/bin/x-ui https://raw.githubusercontent.com/teaing-liu/3x-ui/master/x-ui.sh
     chmod +x /usr/local/x-ui/x-ui.sh /usr/bin/x-ui
     [[ $? == 0 ]] && { echo -e "${green}更新成功，面板已自动重启${plain}"; exit 0; } || { echo -e "${red}更新菜单项失败${plain}"; return 1; }
 }
@@ -133,7 +133,7 @@ custom_version() {
     echo "输入面板版本 (例: 2.3.8):"
     read panel_version
     [[ -z "$panel_version" ]] && { echo "面板版本不能为空。"; exit 1; }
-    bash <(curl -Ls https://raw.githubusercontent.com/anjing-liu/3x-ui/master/install.sh) v$panel_version
+    bash <(curl -Ls https://raw.githubusercontent.com/teaing-liu/3x-ui/master/install.sh) v$panel_version
 }
 
 delete_script() { rm "$0"; exit 1; }
@@ -151,7 +151,7 @@ uninstall() {
     echo ""
     echo -e "卸载成功\n"
     echo "如果您需要再次安装此面板，可以使用以下命令:"
-    echo -e "${green}bash <(curl -Ls https://raw.githubusercontent.com/anjing-liu/3x-ui/master/install.sh)${plain}"
+    echo -e "${green}bash <(curl -Ls https://raw.githubusercontent.com/teaing-liu/3x-ui/master/install.sh)${plain}"
     trap delete_script SIGTERM
     delete_script
 }
@@ -319,7 +319,7 @@ enable_bbr() {
 }
 
 update_shell() {
-    wget -O /usr/bin/x-ui -N --no-check-certificate https://github.com/anjing-liu/3x-ui/raw/master/x-ui.sh
+    wget -O /usr/bin/x-ui -N --no-check-certificate https://github.com/teaing-liu/3x-ui/raw/master/x-ui.sh
     [[ $? != 0 ]] && { LOGE "下载脚本失败，请检查机器是否可以连接至 GitHub"; before_show_menu; }
     chmod +x /usr/bin/x-ui
     LOGI "升级脚本成功，请重新运行脚本" && exit 0
